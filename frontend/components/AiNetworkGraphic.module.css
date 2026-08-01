@@ -1,0 +1,62 @@
+.wrap {
+  width: min(360px, 34vw);
+  aspect-ratio: 1;
+  opacity: 0.9;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+}
+
+.line {
+  stroke: rgba(201, 118, 44, 0.28);
+  stroke-width: 1.4;
+}
+
+.pulse {
+  fill: #e8a15c;
+  filter: drop-shadow(0 0 4px rgba(232, 161, 92, 0.9));
+}
+
+.core {
+  fill: #14171f;
+  stroke: #c9762c;
+  stroke-width: 1.6;
+}
+
+.coreRing {
+  fill: none;
+  stroke: rgba(201, 118, 44, 0.35);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.eye {
+  fill: #e8a15c;
+}
+
+.mouthBar {
+  fill: #e8a15c;
+}
+
+.node {
+  fill: #14171f;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1.2;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    display: none;
+  }
+}

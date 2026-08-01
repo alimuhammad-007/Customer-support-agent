@@ -1,9 +1,16 @@
 from fastapi import APIRouter, HTTPException, UploadFile
 
 from app.schemas.document import IngestResponse, IngestTextRequest
-from app.services.ingestion import extract_pdf_text, ingest_text
+from app.services.ingestion import delete_source, extract_pdf_text, ingest_text
 
 router = APIRouter(prefix="/documents", tags=["documents"])
+
+
+@router.delete("/{source}")
+def delete_source_endpoint(source: str) -> dict:
+    """Delete all chunks for a source — call before re-ingesting a corrected document."""
+    deleted_count = delete_source(source)
+    return {"source": source, "chunks_deleted": deleted_count}
 
 
 @router.post("/ingest-text", response_model=IngestResponse)
