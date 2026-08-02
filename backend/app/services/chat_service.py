@@ -66,5 +66,19 @@ def handle_message(channel: str, external_id: str, message: str) -> dict:
     _save_message(conversation_id, "user", message)
     _save_message(conversation_id, "assistant", answer)
 
-    sources = [{"source": c["source"], "similarity": c["similarity"]} for c in chunks]
+    sources = _dedupe_sources(chunks)
     return {"answer": answer, "sources": sources}
+
+
+def _dedupe_sources(chunks: list[dict]) -> list[dict]:
+    """
+    Collapse multiple retrieved chunks from the same document into one
+    source entry — the UI shows one chip per source, not one per chunk.
+    Chunks arrive ordered by similarity (best first), so the first time
+    a source is seen is its highest-similarity chunk.
+    """
+    seen: dict[str, dict] = {}
+    for c in chunks:
+        if c["source"] not in seen:
+            seen[c["source"]] = {"source": c["source"], "similarity": c["similarity"]}
+    return list(seen.values())
